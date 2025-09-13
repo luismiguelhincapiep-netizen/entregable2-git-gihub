@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=div, initial-scale=1.0">
+    <title>Formulario</title>
+    
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container{
+            max-width: 600px;
+            margin: 0;
+            padding: 20px;
+            background-color: #fff8f8;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgb(34, 34, 34);
+        }
+        h1{
+            text-align: center;
+        }
+        label{
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input, textarea, select{
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="submit"]{
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover{
+            background-color: greenyellow;
+        }
+            
+        
+    
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>FORMULARIO DE CONTACTO</h1>
+        <form id="formulario" action="#" method="post">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+            <label for="email">Correo Electronico:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="fecha_nacimiento">Fecha Nacimiento:</label>
+            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+            <label for="telefono">Movil:</label>
+            <input type="tel" id="telefono" name="telefono" pattern="[0-9]{10}" required>
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+            <label for="pais">Pais</label>
+            <select id="pais" name="pais"  required>
+                <option value=" " disabled selected>Selecciona tu pais</option>
+                <option value="es">España</option>
+                <option value="co">Colombia</option>
+                <option value="mx">Mexico</option>
+                <option value="ar">Argentina</option>
+            </select>
+            <input type="submit" value="Enviar">
+            <br>
+            <br>
+            <button type="reset">Iniciar</button>
+        </form>
+       <script>
+document.getElementById("formulario").addEventListener("submit",function(event) {
+event.preventDefault(); // Evita que se recargue la página
+// 1. Obtener los valores del formulario
+let nombre = document.getElementById("nombre").value;
+let email = document.getElementById("email").value;
+let telefono = document.getElementById("telefono").value;
+let fecha_nacimiento = document.getElementById("fecha_nacimiento").value;
+let mensaje = document.getElementById("mensaje").value;
+let pais = document.getElementById("pais").value;
+// 2. Validación básica
+if (nombre === "" || email === "" || telefono === "" || fecha_nacimiento ==="" || mensaje === "" || pais === "") {
+alert("¡Por favor completa todos los campos requeridos!");
+return; // Detiene el proceso si hay campos vacíos
+}
+// 3. Validación de teléfono (debe tener exactamente 10 dígitos)
+if (!/^[0-9]{10}$/.test(telefono)) {
+alert("El número de teléfono debe tener exactamente 10 dígitos");
+return;
+}
+// 4. Mostrar los datos (simulación de envío)
+alert("Mensaje enviado con éxito:\n" +
+"Nombre: " + nombre + "\n" +
+"Email: " + email + "\n" +
+"Teléfono: " + telefono + "\n" +
+"fecha_nacimiento:" + fecha_nacimiento + "\n" +
+"País: " +document.getElementById("pais").options[document.getElementById("pais").selectedIndex].text + "\n" +
+"Mensaje: " + mensaje);
+// 5. Limpiar el formulario después de enviar
+this.reset();
+});
+</script>
+</body>
+</html>
